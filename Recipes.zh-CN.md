@@ -6,6 +6,8 @@
 
 本文示例以当前源码中的 `MeltingRecipe`、`AlloyingRecipe`、`CastingRecipe`、`MoldingRecipe`、`FuelRecipe`、`OreMeltingRecipe`、`DamageableMeltingRecipe` 和 `EntityMeltingRecipe` Codec 为准。一个版本能加载的配方，不代表另一个版本也能直接加载。
 
+当前金属示例使用 `tinker_foundry:molten/<材料>` 材料引用，本模组配方解析时会转换为启动标签选定的实际外部或生成流体；给其他模组写配方时应使用实际流体 ID。旧固定金属 ID 已移除。自动生成、限制和配置详见[自动流体指南](Automatic-Fluids.zh-CN)。
+
 ## 1. 文件位置与配方 ID
 
 配方放在：
@@ -22,7 +24,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 
 `recipe` 目录以下的路径就是配方 ID，因此上面的文件对应 `tinker_foundry:melting/copper_ingot`。文件名和目录用于组成配方 ID，但 JSON 中仍必须显式写出 `type`，由它选择对应的 Codec。
 
-所有物品和流体都应使用注册表 ID，例如 `minecraft:copper_ingot` 或 `tinker_foundry:copper`。物品结果中的 `id` 是物品 ID，流体结果中的 `id` 是流体 ID，两者都不是配方 ID。
+所有物品和流体都应使用注册表 ID，例如 `minecraft:copper_ingot` 或 `tinker_foundry:molten/copper`。物品结果中的 `id` 是物品 ID，流体结果中的 `id` 是流体 ID，两者都不是配方 ID。
 
 ## 2. 常用容量与结果对象
 
@@ -39,7 +41,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 
 ```json
 {
-  "id": "tinker_foundry:copper",
+  "id": "tinker_foundry:molten/copper",
   "amount": 90
 }
 ```
@@ -63,7 +65,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 | --- | --- | --- |
 | 精确物品 | `{ "item": "minecraft:copper_ingot" }` | `"minecraft:copper_ingot"` |
 | 物品标签 | `{ "tag": "c:ingots/copper" }` | `"#c:ingots/copper"` |
-| 精确流体 | `{ "fluid": "tinker_foundry:copper" }` | `"tinker_foundry:copper"` |
+| 精确流体 | `{ "fluid": "tinker_foundry:molten/copper" }` | `"tinker_foundry:molten/copper"` |
 | 流体标签 | `{ "tag": "c:molten/copper" }` | `"#c:molten/copper"` |
 | 精确模具 | `{ "item": "tinker_foundry:ingot_cast" }` | `"tinker_foundry:ingot_cast"` |
 | 模具标签 | `{ "tag": "c:ingots" }` | `"#c:ingots"` |
@@ -72,7 +74,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 
 ```json
 "fluid": {
-  "ingredient": { "fluid": "tinker_foundry:copper" },
+  "ingredient": { "fluid": "tinker_foundry:molten/copper" },
   "amount": 90
 }
 ```
@@ -81,7 +83,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 
 ```json
 "fluid": {
-  "ingredient": "tinker_foundry:copper",
+  "ingredient": "tinker_foundry:molten/copper",
   "amount": 90
 }
 ```
@@ -115,7 +117,7 @@ NeoForge 1.21.1：
 {
   "type": "tinker_foundry:melting",
   "ingredient": { "item": "minecraft:copper_ingot" },
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 50
 }
@@ -127,7 +129,7 @@ NeoForge 26.1.2：
 {
   "type": "tinker_foundry:melting",
   "ingredient": "minecraft:copper_ingot",
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 50
 }
@@ -166,7 +168,7 @@ NeoForge 26.1.2：
 {
   "type": "tinker_foundry:ore_melting",
   "ingredient": "#c:ores/copper",
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 100,
   "rate": "metal"
@@ -204,7 +206,7 @@ NeoForge 26.1.2：
 {
   "type": "tinker_foundry:damageable_melting",
   "ingredient": "minecraft:iron_pickaxe",
-  "result": { "id": "tinker_foundry:iron", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/iron", "amount": 90 },
   "temperature": 800,
   "time": 100,
   "unit_size": 1
@@ -230,7 +232,7 @@ NeoForge 1.21.1：
   "type": "tinker_foundry:alloying",
   "ingredients": [
     {
-      "ingredient": { "fluid": "tinker_foundry:iron" },
+      "ingredient": { "fluid": "tinker_foundry:molten/iron" },
       "amount": 180
     },
     {
@@ -250,7 +252,7 @@ NeoForge 26.1.2：
   "type": "tinker_foundry:alloying",
   "ingredients": [
     {
-      "ingredient": "tinker_foundry:iron",
+      "ingredient": "tinker_foundry:molten/iron",
       "amount": 180
     },
     {
@@ -267,7 +269,7 @@ NeoForge 26.1.2：
 
 ```json
 {
-  "ingredient": "tinker_foundry:cobalt",
+  "ingredient": "tinker_foundry:molten/cobalt",
   "amount": 90,
   "catalyst": true
 }
@@ -285,7 +287,7 @@ NeoForge 1.21.1：
 {
   "type": "tinker_foundry:casting",
   "fluid": {
-    "ingredient": { "fluid": "tinker_foundry:iron" },
+    "ingredient": { "fluid": "tinker_foundry:molten/iron" },
     "amount": 90
   },
   "mold": { "item": "tinker_foundry:ingot_cast" },
@@ -300,7 +302,7 @@ NeoForge 26.1.2：
 {
   "type": "tinker_foundry:casting",
   "fluid": {
-    "ingredient": "tinker_foundry:iron",
+    "ingredient": "tinker_foundry:molten/iron",
     "amount": 90
   },
   "mold": "tinker_foundry:ingot_cast",
@@ -327,7 +329,7 @@ NeoForge 26.1.2：
   "type": "tinker_foundry:molding",
   "mold": "tinker_foundry:ingot_sand_cast",
   "fluid": {
-    "ingredient": "tinker_foundry:copper",
+    "ingredient": "tinker_foundry:molten/copper",
     "amount": 90
   },
   "result": { "id": "minecraft:copper_ingot", "count": 1 },

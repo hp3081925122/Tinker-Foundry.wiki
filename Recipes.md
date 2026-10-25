@@ -6,6 +6,8 @@ This page describes the custom recipe JSON formats implemented by Tinker Foundry
 
 The examples are based on the current `MeltingRecipe`, `AlloyingRecipe`, `CastingRecipe`, `MoldingRecipe`, `FuelRecipe`, `OreMeltingRecipe`, `DamageableMeltingRecipe`, and `EntityMeltingRecipe` codecs. Do not treat a recipe that works on one target as automatically valid on the other target.
 
+Current metal examples use the logical `tinker_foundry:molten/<material>` reference. Foundry recipe serializers resolve it to the external or generated fluid selected by startup tags; recipes for other mods should use the actual fluid ID. Old fixed metal IDs were removed. See [Automatic Fluids](Automatic-Fluids) for generation limits and configuration.
+
 ## 1. File location and recipe IDs
 
 Put a recipe in:
@@ -22,7 +24,7 @@ src/main/resources/data/tinker_foundry/recipe/melting/copper_ingot.json
 
 The recipe ID is the path below `recipe`, so this file becomes `tinker_foundry:melting/copper_ingot`. The filename and folders identify the recipe; the JSON `type` selects the codec and must still be written explicitly.
 
-Use registry IDs for every item and fluid, for example `minecraft:copper_ingot` or `tinker_foundry:copper`. The `id` inside an item result is an item ID; the `id` inside a fluid result is a fluid ID. Neither one is the recipe ID.
+Use registry IDs for every item and fluid, for example `minecraft:copper_ingot` or `tinker_foundry:molten/copper`. The `id` inside an item result is an item ID; the `id` inside a fluid result is a fluid ID. Neither one is the recipe ID.
 
 ## 2. Common amounts and result objects
 
@@ -39,7 +41,7 @@ A fluid result normally looks like this on both targets:
 
 ```json
 {
-  "id": "tinker_foundry:copper",
+  "id": "tinker_foundry:molten/copper",
   "amount": 90
 }
 ```
@@ -63,7 +65,7 @@ The important migration difference is the ingredient notation used by the curren
 | --- | --- | --- |
 | Exact item | `{ "item": "minecraft:copper_ingot" }` | `"minecraft:copper_ingot"` |
 | Item tag | `{ "tag": "c:ingots/copper" }` | `"#c:ingots/copper"` |
-| Exact fluid | `{ "fluid": "tinker_foundry:copper" }` | `"tinker_foundry:copper"` |
+| Exact fluid | `{ "fluid": "tinker_foundry:molten/copper" }` | `"tinker_foundry:molten/copper"` |
 | Fluid tag | `{ "tag": "c:molten/copper" }` | `"#c:molten/copper"` |
 | Exact mold | `{ "item": "tinker_foundry:ingot_cast" }` | `"tinker_foundry:ingot_cast"` |
 | Mold tag | `{ "tag": "c:ingots" }` | `"#c:ingots"` |
@@ -72,7 +74,7 @@ For 1.21.1, a fluid ingredient is usually nested inside a sized ingredient objec
 
 ```json
 "fluid": {
-  "ingredient": { "fluid": "tinker_foundry:copper" },
+  "ingredient": { "fluid": "tinker_foundry:molten/copper" },
   "amount": 90
 }
 ```
@@ -81,7 +83,7 @@ For 26.1.2, the same field uses the string form used by the current resources:
 
 ```json
 "fluid": {
-  "ingredient": "tinker_foundry:copper",
+  "ingredient": "tinker_foundry:molten/copper",
   "amount": 90
 }
 ```
@@ -115,7 +117,7 @@ NeoForge 1.21.1:
 {
   "type": "tinker_foundry:melting",
   "ingredient": { "item": "minecraft:copper_ingot" },
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 50
 }
@@ -127,7 +129,7 @@ NeoForge 26.1.2:
 {
   "type": "tinker_foundry:melting",
   "ingredient": "minecraft:copper_ingot",
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 50
 }
@@ -166,7 +168,7 @@ Use `ore_melting` for an ore-style recipe whose output participates in the proje
 {
   "type": "tinker_foundry:ore_melting",
   "ingredient": "#c:ores/copper",
-  "result": { "id": "tinker_foundry:copper", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/copper", "amount": 90 },
   "temperature": 500,
   "time": 100,
   "rate": "metal"
@@ -204,7 +206,7 @@ Use `damageable_melting` for tools or other damageable items. It has the normal 
 {
   "type": "tinker_foundry:damageable_melting",
   "ingredient": "minecraft:iron_pickaxe",
-  "result": { "id": "tinker_foundry:iron", "amount": 90 },
+  "result": { "id": "tinker_foundry:molten/iron", "amount": 90 },
   "temperature": 800,
   "time": 100,
   "unit_size": 1
@@ -230,7 +232,7 @@ NeoForge 1.21.1:
   "type": "tinker_foundry:alloying",
   "ingredients": [
     {
-      "ingredient": { "fluid": "tinker_foundry:iron" },
+      "ingredient": { "fluid": "tinker_foundry:molten/iron" },
       "amount": 180
     },
     {
@@ -250,7 +252,7 @@ NeoForge 26.1.2:
   "type": "tinker_foundry:alloying",
   "ingredients": [
     {
-      "ingredient": "tinker_foundry:iron",
+      "ingredient": "tinker_foundry:molten/iron",
       "amount": 180
     },
     {
@@ -267,7 +269,7 @@ Catalyst example:
 
 ```json
 {
-  "ingredient": "tinker_foundry:cobalt",
+  "ingredient": "tinker_foundry:molten/cobalt",
   "amount": 90,
   "catalyst": true
 }
@@ -285,7 +287,7 @@ NeoForge 1.21.1:
 {
   "type": "tinker_foundry:casting",
   "fluid": {
-    "ingredient": { "fluid": "tinker_foundry:iron" },
+    "ingredient": { "fluid": "tinker_foundry:molten/iron" },
     "amount": 90
   },
   "mold": { "item": "tinker_foundry:ingot_cast" },
@@ -300,7 +302,7 @@ NeoForge 26.1.2:
 {
   "type": "tinker_foundry:casting",
   "fluid": {
-    "ingredient": "tinker_foundry:iron",
+    "ingredient": "tinker_foundry:molten/iron",
     "amount": 90
   },
   "mold": "tinker_foundry:ingot_cast",
@@ -327,7 +329,7 @@ Molding is the inverse-style operation: a mold item and fluid produce an item.
   "type": "tinker_foundry:molding",
   "mold": "tinker_foundry:ingot_sand_cast",
   "fluid": {
-    "ingredient": "tinker_foundry:copper",
+    "ingredient": "tinker_foundry:molten/copper",
     "amount": 90
   },
   "result": { "id": "minecraft:copper_ingot", "count": 1 },
